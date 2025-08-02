@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Resume | SasiKiran Karri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .nav-link.active {
+            background-color: #1f2937; /* gray-800 */
+            color: #2dd4bf; /* teal-400 */
+            font-weight: 700;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-300">
+    <!-- Chosen Palette: Black (Dark Mode) -->
+    <!-- Application Structure Plan: A responsive two-column layout. The left column is a fixed navigation panel for quick access to all sections, enhancing usability. The right column is a dynamic content area where sections are shown/hidden based on user selection. This dashboard-like approach allows non-linear exploration of the candidate's profile, making it easier for a recruiter to jump to the information they find most relevant, rather than scrolling through a linear document. -->
+    <!-- Visualization & Content Choices: Skills are presented with an interactive Radar Chart (Chart.js) to give a quick, high-level visual summary of strengths, supported by a filterable list for details. Projects are in a card-based layout for clarity and easy digestion. Experience is shown as a timeline to visually represent career progression. This multi-faceted approach aims to inform (text), compare (chart), and organize (cards, timeline) the information effectively without using any SVG or Mermaid JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <div class="container mx-auto p-4 md:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <aside class="lg:col-span-4 xl:col-span-3 lg:sticky top-8 self-start bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-700">
+                <div class="text-left">
+                    <h1 class="text-3xl font-bold text-teal-400">SasiKiran Karri</h1>
+                    <p class="text-md text-gray-400 mt-1">Aspiring Java Full Stack Developer</p>
+                </div>
+
+                <div class="mt-6 text-sm text-left text-gray-400">
+                    <p>karrisasikiranchintu@gmail.com</p>
+                    <p>+91 9390226214</p>
+                    <p>Chennai, Tamil Nadu</p>
+                </div>
+
+                <nav class="mt-8">
+                    <ul class="space-y-2">
+                        <li><a href="#summary" class="nav-link block w-full text-left px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-700 transition-colors duration-200">Summary</a></li>
+                        <li><a href="#skills" class="nav-link block w-full text-left px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-700 transition-colors duration-200">Skills</a></li>
+                        <li><a href="#projects" class="nav-link block w-full text-left px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-700 transition-colors duration-200">Projects</a></li>
+                        <li><a href="#experience" class="nav-link block w-full text-left px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-700 transition-colors duration-200">Experience</a></li>
+                        <li><a href="#education" class="nav-link block w-full text-left px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-700 transition-colors duration-200">Education & Certs</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main class="lg:col-span-8 xl:col-span-9">
+                
+                <section id="summary" class="content-section bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700">
+                    <h2 class="text-2xl font-bold text-teal-400 mb-4">Professional Summary</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        This section provides a brief overview of Sasi Kiran's career aspirations and technical background. It serves as a quick introduction to his profile, highlighting his core competencies as a Java Full Stack Developer and his proficiency with modern web technologies.
+                    </p>
+                    <div class="mt-6 border-t border-gray-700 pt-6">
+                        <p class="text-gray-300 leading-relaxed">
+                            Aspiring Java Full Stack Developer with hands-on experience in building and deploying web applications using Java, Spring Boot, and modern front-end frameworks like React and Angular. Proficient in machine learning concepts and skilled in creating user-centric applications. Eager to apply my technical knowledge and problem-solving abilities to contribute to a dynamic development team.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="skills" class="content-section bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700">
+                    <h2 class="text-2xl font-bold text-teal-400 mb-4">Technical Skills</h2>
+                     <p class="text-gray-400 leading-relaxed mb-6">
+                        Here you can explore Sasi Kiran's technical capabilities. The chart offers a high-level visual representation of his proficiency across key areas. For a more detailed view, use the buttons below to filter the list and see the specific languages, frameworks, and tools he has experience with.
+                    </p>
+                    <div class="chart-container mb-8">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                    <div class="text-center mb-6 space-x-2">
+                        <button class="skill-filter-btn active bg-teal-500 text-white px-4 py-2 rounded-full text-sm" data-filter="all">All</button>
+                        <button class="skill-filter-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-full text-sm" data-filter="languages">Languages</button>
+                        <button class="skill-filter-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-full text-sm" data-filter="frameworks">Frameworks</button>
+                        <button class="skill-filter-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-full text-sm" data-filter="tools">Tools & Databases</button>
+                    </div>
+                    <div id="skills-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-center">
+                    </div>
+                </section>
+
+                <section id="projects" class="content-section bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700">
+                    <h2 class="text-2xl font-bold text-teal-400 mb-4">Project Portfolio</h2>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        This section showcases a selection of projects Sasi Kiran has developed. Each project demonstrates practical application of his technical skills in solving real-world problems, from machine learning predictions to full-stack web development. Explore the cards below to understand his project experience.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="border border-gray-700 rounded-lg p-6 bg-gray-900/50">
+                            <h3 class="font-bold text-lg text-gray-100">Personal Loan Eligibility Predictor</h3>
+                            <p class="text-sm text-gray-400 mt-1">Machine Learning, Python, Flask</p>
+                            <ul class="list-disc list-inside mt-3 text-gray-300 space-y-1 text-sm">
+                                <li>Developed a machine learning model in Python to predict personal loan eligibility with high accuracy.</li>
+                                <li>Engineered features from the raw dataset and utilized Logistic Regression and Random Forest algorithms.</li>
+                                <li>Created a simple web interface using Flask to demonstrate the model's functionality.</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-700 rounded-lg p-6 bg-gray-900/50">
+                            <h3 class="font-bold text-lg text-gray-100">Online Electronics Repair Service Platform</h3>
+                            <p class="text-sm text-gray-400 mt-1">HTML, CSS, PHP, MySQL</p>
+                            <ul class="list-disc list-inside mt-3 text-gray-300 space-y-1 text-sm">
+                                <li>Designed and built a full-stack web application for booking electronics repair services online.</li>
+                                <li>Implemented a backend with PHP and MySQL to manage user accounts, service requests, and scheduling.</li>
+                                <li>Focused on creating a responsive, user-friendly interface to streamline service selection.</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-700 rounded-lg p-6 bg-gray-900/50">
+                            <h3 class="font-bold text-lg text-gray-100">Expense Tracking & Prediction System</h3>
+                            <p class="text-sm text-gray-400 mt-1">Machine Learning, Python</p>
+                            <ul class="list-disc list-inside mt-3 text-gray-300 space-y-1 text-sm">
+                                <li>Developed a Python-based machine learning system to track and predict user expenses.</li>
+                                <li>The system analyzes spending patterns to provide users with insights and forecasts.</li>
+                                <li>Created data visualizations to display service details and enhance user understanding.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="experience" class="content-section bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700">
+                    <h2 class="text-2xl font-bold text-teal-400 mb-4">Professional Experience</h2>
+                     <p class="text-gray-400 leading-relaxed mb-6">
+                        This timeline outlines Sasi Kiran's professional journey. It highlights his hands-on experience, responsibilities, and the skills he applied in a corporate environment. This section provides insight into his practical abilities and teamwork experience.
+                    </p>
+                    <div class="relative border-l-2 border-gray-700 pl-6 space-y-10">
+                        <div class="absolute w-4 h-4 bg-teal-500 rounded-full -left-2.5 top-1 border-4 border-gray-800"></div>
+                        <div>
+                            <p class="text-sm text-gray-400">May 2025 - July 2025</p>
+                            <h3 class="font-bold text-lg text-gray-100 mt-1">Java Full Stack Developer Intern</h3>
+                            <p class="text-md text-gray-400">Vcodez Limited</p>
+                            <ul class="list-disc list-inside mt-3 text-gray-300 space-y-1 text-sm">
+                                <li>Contributed to the development and maintenance of web application components using Java, Spring Boot, and React.</li>
+                                <li>Collaborated with the team to design and integrate RESTful APIs for seamless data flow.</li>
+                                <li>Participated in troubleshooting, debugging, and optimizing application performance.</li>
+                                <li>Gained experience with Git</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="education" class="content-section bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700">
+                    <h2 class="text-2xl font-bold text-teal-400 mb-4">Education & Certifications</h2>
+                     <p class="text-gray-400 leading-relaxed mb-6">
+                        This section details Sasi Kiran's academic background and professional certifications. It validates the foundational knowledge and continuous learning efforts that support his technical skills.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-100 mb-3">Education</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="font-semibold text-gray-200">Bachelor of Technology, CSE</p>
+                                    <p class="text-sm text-gray-400">SIMATS ENGINEERING</p>
+                                    <p class="text-sm text-gray-500">Expected 2026 | CGPA: 8.01</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-100 mb-3">Certifications</h3>
+                            <div class="space-y-2 text-sm text-gray-300">
+                                <p>● Full-Stack JavaScript and PHP Programming - Udemy</p>
+                                <p>● Java, C++, and PHP Crash Course - Udemy</p>
+                                <p>● JavaScript Fundamentals with 10 Projects - Simplilearn</p>
+                                <p>● Introduction to HTML - Simplilearn</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+            const skillsListContainer = document.getElementById('skills-list');
+
+            const skillsData = {
+                languages: ['Java', 'JavaScript', 'C++', 'SQL'],
+                frameworks: ['Spring Boot', 'React'],
+                tools: [ 'MySQL', 'MS Excel'],
+            };
+
+            const renderSkills = (filter = 'all') => {
+                skillsListContainer.innerHTML = '';
+                let skillsToRender = [];
+
+                if (filter === 'all') {
+                    skillsToRender = [...skillsData.languages, ...skillsData.frameworks, ...skillsData.tools];
+                } else {
+                    skillsToRender = skillsData[filter];
+                }
+                
+                skillsToRender.forEach(skill => {
+                    const skillElement = document.createElement('div');
+                    skillElement.className = 'bg-gray-700 text-gray-300 px-3 py-2 rounded-md text-sm';
+                    skillElement.textContent = skill;
+                    skillsListContainer.appendChild(skillElement);
+                });
+            };
+            
+            const setActiveSection = (hash) => {
+                const targetHash = hash || '#summary';
+                
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === targetHash) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+
+                contentSections.forEach(section => {
+                    if ('#' + section.id === targetHash) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+
+                if (targetHash === '#skills' && !window.skillsChartInstance) {
+                    renderSkillsChart();
+                }
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetHash = this.getAttribute('href');
+                    setActiveSection(targetHash);
+                    window.history.pushState(null, null, targetHash);
+                });
+            });
+
+            skillFilterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    skillFilterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-teal-500', 'text-white');
+                        b.classList.add('bg-gray-700', 'text-gray-300');
+                    });
+                    this.classList.add('active', 'bg-teal-500', 'text-white');
+                    this.classList.remove('bg-gray-700', 'text-gray-300');
+                    renderSkills(this.dataset.filter);
+                });
+            });
+
+            const renderSkillsChart = () => {
+                const ctx = document.getElementById('skillsChart').getContext('2d');
+                window.skillsChartInstance = new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Java/Backend', 'Frontend', 'Databases', 'Python/ML', 'DevOps Tools', 'Core CS'],
+                        datasets: [{
+                            label: 'Proficiency',
+                            data: [9, 7, 8, 8, 7, 9],
+                            backgroundColor: 'rgba(45, 212, 191, 0.2)',
+                            borderColor: 'rgba(45, 212, 191, 1)',
+                            pointBackgroundColor: 'rgba(45, 212, 191, 1)',
+                            pointBorderColor: '#111827', // gray-900
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(45, 212, 191, 1)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                angleLines: {
+                                    color: 'rgba(255, 255, 255, 0.15)'
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.15)'
+                                },
+                                pointLabels: {
+                                    font: {
+                                        size: 12,
+                                        family: "'Times New Roman', Times, serif"
+                                    },
+                                    color: '#d1d5db' // gray-300
+                                },
+                                ticks: {
+                                    backdropColor: 'rgba(0, 0, 0, 0)',
+                                    color: '#9ca3af', // gray-400
+                                    stepSize: 2
+                                },
+                                suggestedMin: 0,
+                                suggestedMax: 10
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            };
+
+            setActiveSection(window.location.hash);
+            renderSkills();
+        });
+    </script>
+</body>
+</html>
